@@ -1,12 +1,12 @@
 import React, { useCallback, useState, useEffect } from "react";
-import shopify, { authenticate } from "../shopify.server";
+import { authenticate } from "../shopify.server";
 import { ButtonGroup, Page, TextField, Button } from "@shopify/polaris";
 import { useLoaderData, useLocation, useNavigate } from "@remix-run/react";
 import { json } from "@remix-run/node";
 
 export async function loader({ request }) {
   // await authenticate.admin(request);
-  const { admin } = await shopify.authenticate.admin(request);
+  const { admin } = await authenticate.admin(request);
   //api call to get customer details
   const response = await admin.graphql(
     `#graphql

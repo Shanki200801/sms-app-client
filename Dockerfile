@@ -1,19 +1,14 @@
-FROM node:18-alpine
-
-EXPOSE 3000
-
+FROM node:24-alpine AS build
 WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm ci --legacy-peer-deps
 COPY . .
+RUN npm run build && npm prune --omit=dev --legacy-peer-deps
 
+FROM node:24-alpine
+EXPOSE 3000
+WORKDIR /app
 ENV NODE_ENV=production
-
-RUN npm install --omit=dev
-# Remove CLI packages since we don't need them in production by default.
-# Remove this line if you want to run CLI commands in your container.
-RUN npm remove @shopify/app @shopify/cli
-RUN npm run build
-
-# You'll probably want to remove this in production, it's here to make it easier to test things!
-RUN rm -f prisma/dev.sqlite
-
+COPY --from=build /app .
+USER node
 CMD ["npm", "run", "docker-start"]

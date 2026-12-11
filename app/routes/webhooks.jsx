@@ -18,9 +18,14 @@ export const action = async ({ request }) => {
       }
 
       break;
+    // Mandatory GDPR webhooks for App Store apps. This app stores no customer
+    // data (only shop sessions), so there is nothing to export or erase per customer.
     case "CUSTOMERS_DATA_REQUEST":
     case "CUSTOMERS_REDACT":
+      break;
     case "SHOP_REDACT":
+      await db.session.deleteMany({ where: { shop } });
+      break;
     default:
       throw new Response("Unhandled webhook topic", { status: 404 });
   }

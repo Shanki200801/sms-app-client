@@ -1,7 +1,7 @@
 import { json, redirect } from "@remix-run/node";
 import { Form, useLoaderData } from "@remix-run/react";
 import { login } from "../../shopify.server";
-import indexStyles from "./style.css";
+import indexStyles from "./style.css?url";
 
 export const links = () => [{ rel: "stylesheet", href: indexStyles }];
 
