@@ -1,1 +1,11 @@
 node_modules
+prisma/dev.sqlite*
+.env
+.env.*
+!.env.example
+build
+.cache
+public/build
+build
+.cache
+public/build
